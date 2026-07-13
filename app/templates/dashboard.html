@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ProfitPeak{% endblock %}
+{% block content %}
+<div class="dashboard">
+  <div class="dash-header">
+    <h2>Dashboard</h2>
+    <span class="account-badge">🔗 {{ connected_account }}</span>
+  </div>
+
+  {% if error %}
+    <div class="error" style="margin:1rem 0;">{{ error }}</div>
+  {% endif %}
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">MRR</span>
+      <span class="kpi-value">${{ "%.0f"|format(mrr) }}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Active Customers</span>
+      <span class="kpi-value">{{ active_customers }}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">ARPU</span>
+      <span class="kpi-value">${{ "%.0f"|format(arpu) }}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Churn Rate</span>
+      <span class="kpi-value">{{ churn_rate }}%</span>
+    </div>
+  </div>
+
+  <!-- Revenue Chart -->
+  <div class="chart-container">
+    <h3>Monthly Revenue (12 months)</h3>
+    <canvas id="revenueChart"></canvas>
+  </div>
+
+  <!-- Customer Table -->
+  <div class="table-container">
+    <h3>Recent Customers</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>LTV</th>
+          <th>Since</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in customers %}
+        <tr>
+          <td>{{ c.name or c.email or c.id }}</td>
+          <td>{{ c.email }}</td>
+          <td><span class="status-{{ c.status }}">{{ c.status }}</span></td>
+          <td>${{ "%.0f"|format(c.ltv) }}</td>
+          <td>{{ c.created }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const ctx = document.getElementById('revenueChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ chart_data|map(attribute='month')|list|tojson }},
+    datasets: [{
+      label: 'Revenue',
+      data: {{ chart_data|map(attribute='revenue')|list|tojson }},
+      backgroundColor: '#238636',
+      borderColor: '#2ea043',
+      borderWidth: 1,
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { callback: v => '$' + v, color: '#8b949e' },
+        grid: { color: '#21262d' }
+      },
+      x: {
+        ticks: { color: '#8b949e' },
+        grid: { display: false }
+      }
+    }
+  }
+});
+</script>
+{% endblock %}

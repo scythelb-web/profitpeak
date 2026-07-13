@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Billing — ProfitPeak{% endblock %}
+{% block content %}
+<div class="auth-container">
+  <h2>Billing</h2>
+
+  <div class="billing-info">
+    <p>Current plan: <strong>{{ current_plan | default('free') | title }}</strong></p>
+  </div>
+
+  {% if portal_url %}
+    <a href="{{ portal_url }}" class="btn btn-lg">Manage Subscription →</a>
+    <p class="alt-link">Opens Stripe Customer Portal</p>
+  {% else %}
+    <p>No active subscription. <a href="/pricing">Choose a plan →</a></p>
+  {% endif %}
+</div>
+{% endblock %}

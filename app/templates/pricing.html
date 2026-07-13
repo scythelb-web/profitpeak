@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Pricing — ProfitPeak{% endblock %}
+{% block content %}
+<section class="hero" style="padding:3rem 1rem;">
+  <h1>Simple Pricing</h1>
+  <p class="hero-sub">14-day free trial. No credit card required.</p>
+</section>
+
+{% if error %}<div class="error" style="text-align:center;">{{ error }}</div>{% endif %}
+
+<section class="pricing-grid">
+  {% for key, plan in plans.items() %}
+  <div class="pricing-card {% if key == 'pro' %}featured{% endif %}">
+    {% if key == 'pro' %}<div class="popular">Most Popular</div>{% endif %}
+    <h3>{{ plan.name }}</h3>
+    <div class="price">${{ plan.price }}<span>/mo</span></div>
+    <p class="plan-desc">{{ plan.desc }}</p>
+    <ul class="plan-features">
+      <li>Real-time MRR dashboard</li>
+      <li>Churn tracking & alerts</li>
+      <li>Customer LTV analysis</li>
+      <li>Revenue history charts</li>
+      {% if key != 'starter' %}<li>Priority support</li>{% endif %}
+      {% if key == 'enterprise' %}<li>White-label option</li><li>API access</li>{% endif %}
+    </ul>
+    {% if user %}
+    <form method="post" action="/create-checkout">
+      <input type="hidden" name="plan" value="{{ key }}">
+      <button type="submit" class="btn btn-lg">Choose {{ plan.name }}</button>
+    </form>
+    {% else %}
+    <a href="/signup" class="btn btn-lg">Get Started</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

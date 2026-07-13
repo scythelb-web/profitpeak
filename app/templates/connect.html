@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Connect Stripe — ProfitPeak{% endblock %}
+{% block content %}
+<div class="auth-container">
+  <h2>Connect Your Stripe Account</h2>
+  <p class="desc">ProfitPeak needs read access to your Stripe data to calculate MRR, churn, and LTV. Your data stays on your Stripe account — we just do the math.</p>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  {% if connected %}
+    <div class="success-box">✅ Your Stripe account is connected!</div>
+    <a href="/dashboard" class="btn btn-lg" style="margin-top:1rem;">Go to Dashboard →</a>
+  {% else %}
+    <a href="/connect/start" class="btn btn-lg stripe-connect">
+      <img src="https://b.stripecdn.com/site-srv/assets/img/v3/connect/purple/StripeConnect-purple.png" alt="Connect with Stripe" style="height:36px;">
+    </a>
+    <p class="alt-link">This opens Stripe's secure OAuth page. You'll be back in 30 seconds.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}ProfitPeak — Know Your Numbers{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Know Your Numbers</h1>
+  <p class="hero-sub">Connect your Stripe account. See MRR, churn, LTV — in real time. <br> Built for indie hackers who ship and want to know what's working.</p>
+  <div class="hero-actions">
+    <a href="/signup" class="btn btn-lg">Get Started Free</a>
+    <a href="/pricing" class="btn btn-lg btn-outline">View Pricing</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <h3>📊 MRR Dashboard</h3>
+    <p>Monthly recurring revenue at a glance. No spreadsheets, no guesswork.</p>
+  </div>
+  <div class="feature-card">
+    <h3>📉 Churn Tracking</h3>
+    <p>See who's canceling and when. Spot problems before they tank your growth.</p>
+  </div>
+  <div class="feature-card">
+    <h3>💰 Customer LTV</h3>
+    <p>Know what each customer is worth. Double down on what works.</p>
+  </div>
+  <div class="feature-card">
+    <h3>⚡ Real-Time</h3>
+    <p>Pulls live data from Stripe. Always current, always accurate.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>One click connect. Instant clarity.</h2>
+  <p>Stripe Connect means your data stays secure. You're in control.</p>
+  <a href="/signup" class="btn btn-lg">Start Free Trial</a>
+</section>
+
+<footer class="footer">
+  <p>ProfitPeak &copy; 2026 &mdash; Built for builders.</p>
+</footer>
+{% endblock %}
