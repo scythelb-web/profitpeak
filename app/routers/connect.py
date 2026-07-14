@@ -1,6 +1,7 @@
 """Stripe Connect onboarding — OAuth flow for connecting merchant accounts."""
 
 import stripe
+import logging
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
@@ -10,6 +11,7 @@ from app.database import get_db
 from app.templates import render
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 @router.get("/connect")
@@ -45,7 +47,7 @@ async def connect_start(request: Request):
         f"https://connect.stripe.com/oauth/authorize"
         f"?response_type=code"
         f"&client_id={STRIPE_CONNECT_CLIENT_ID}"
-        f"&scope=read_only"
+        f"&scope=read_write"
         f"&redirect_uri={redirect_uri}"
         f"&state={user['id']}"
     )
@@ -67,7 +69,7 @@ async def connect_callback(request: Request, code: str = "", state: str = "", er
         )
         account_id = response["stripe_user_id"]
         access_token = response["access_token"]
-        refresh_token = response.get("refresh_token", "")
+        refresh_token = response["refresh_token"] if "refresh_token" in response else ""
 
         with get_db() as db:
             db.execute(
@@ -79,4 +81,5 @@ async def connect_callback(request: Request, code: str = "", state: str = "", er
 
         return RedirectResponse("/dashboard", status_code=303)
     except Exception as e:
+        logger.error(f"OAuth callback error: {e}", exc_info=True)
         return render(request, "connect.html", error=f"Stripe error: {str(e)}")
